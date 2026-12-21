@@ -35,7 +35,7 @@ The homepage and navigation now introduce the Trusted Locksmith consumer-facing 
 - Repository: unikmo/TrustedLocksmithNearMe
 - npm package: `trusted-locksmith-near-me`
 - Operator: TSquare Ventures LLC
-- Primary launch market: Boston and Greater Boston, Massachusetts
+- Primary launch market: New York City, with Brooklyn as the hub; Boston kept for possible expansion (21 December 2026)
 - Expansion discovery markets: New York City and selected New York State markets
 - Platform role: Trusted Locksmith operates the marketplace; participating independent providers perform field locksmith work
 - Homepage rule: market-neutral hero, followed immediately by location intent; no geographic carousel

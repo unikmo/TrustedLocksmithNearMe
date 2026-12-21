@@ -4,6 +4,6 @@ import { SITE_URL } from "@/lib/site";
 // Fixed to the actual B2B content release, rather than changing on every request.
 const CONTENT_UPDATED = new Date("2026-11-19T00:00:00Z");
 export default function sitemap(): MetadataRoute.Sitemap {
- const routes = [...B2B_PATHS, "/keys-happen", "/pricing", "/for-businesses", "/for-locksmiths", "/concierge", ...B2B_AREAS.filter(a=>a.launch).map(a=>`/${a.slug}`), ...["boston-ma","cambridge-ma","newton-ma"].map(slug=>`/${slug}/turnover-rekeying`)];
+ const routes = [...B2B_PATHS, "/nyc", "/property-portal", "/keys-happen", "/pricing", "/for-businesses", "/for-locksmiths", "/concierge", ...B2B_AREAS.filter(a=>a.indexed).map(a=>`/${a.slug}`), ...B2B_AREAS.filter(a=>a.indexed).map(a=>`/${a.slug}/turnover-rekeying`)];
  return [...new Set(routes)].map(path=>({url:`${SITE_URL}${path}`,lastModified:CONTENT_UPDATED,changeFrequency:"monthly",priority:path===""?1:path==="/keys-happen"?0.95:path==="/for-businesses"||path==="/for-locksmiths"?0.9:0.7}));
 }

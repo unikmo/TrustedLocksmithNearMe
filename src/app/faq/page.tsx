@@ -36,7 +36,7 @@ const page = {
   ["What do business customers authorize differently?",
    "An authorized property manager may have written standing approvals under a commercial service agreement. That is separate from a homeowner being asked to approve an optional add-on. TLNM would record who can instruct work, the price and agreed scope, and exceptions requiring fresh approval. The commercial authorization workflow is not yet live."],
   ["Where does TLNM operate?",
-   "Boston and Greater Boston, Massachusetts are the intended initial pilot market. Geographic pages elsewhere in the Northeast are information and expansion discovery, not a guarantee that a local provider can attend. Provider supply, address, job type, scope and acceptance must be verified before any booking can be confirmed."],
+   "New York City is the focus, with Brooklyn as the hub. Boston is a possible later market. Appointments are not open yet. Geographic pages elsewhere in the Northeast are information and expansion discovery, not a guarantee that a local provider can attend. Provider supply, address, job type, scope and acceptance must be verified before any booking can be confirmed."],
   ["Can I sign up or book a locksmith right now?",
    "The free Keys Happen planner works without signup. New paid household membership, consumer dispatch and website business intake remain closed while the operational backend, provider network and payments undergo verification. The site can explain services and accept a user-sent email enquiry, but an email is never a confirmed appointment."],
   ["Who is behind TLNM?",

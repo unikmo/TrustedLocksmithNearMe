@@ -32,7 +32,7 @@ export default function PartnerTechPage() {
 
       <section className="border-b border-line/60 py-12"><div className="mx-auto max-w-[1180px] px-6 sm:px-8 lg:px-10"><h2 className="font-display text-3xl">What would joining actually mean?</h2><div className="mt-6 divide-y divide-line">{[
         ["Who handles bank and identity details?", "Stripe hosts payout onboarding. Trusted Locksmith keeps your connected-account identifier and readiness status; bank and routing numbers are not entered in our forms. Paid job acceptance requires payout readiness."],
-        ["Which markets can I select?", "Boston and Greater Boston are the primary launch market. New York, New Jersey, Philadelphia, Connecticut and Delaware are expansion markets. Choose only the areas you serve; local eligibility requirements apply separately."],
+        ["Which markets can I select?", "New York City is the focus, with Brooklyn as the hub. Boston and the rest of Massachusetts, the rest of New York State, New Jersey, Philadelphia, Connecticut and Delaware are expansion markets. Choose only the areas you serve; local eligibility requirements apply separately."],
         ["Do I have to accept every offer?", "No. Set your availability and review the scope, payout and private job terms before accepting or declining."]
       ].map(([q,a])=><details key={q} className="py-5"><summary className="cursor-pointer text-lg font-medium">{q}</summary><p className="mt-3 max-w-3xl leading-7 text-parchment-dim">{a}</p></details>)}</div></div></section>
 
