@@ -122,7 +122,7 @@ The public discovery layer includes:
 - Next.js 16
 - React 19
 - Supabase
-- Vercel
+- HostEurope hosting (see `deploy/hosteurope/README.md`)
 - Stripe Connect integration via server-side API calls
 - Optional Resend REST integration for provider invitation email
 
