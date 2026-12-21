@@ -6,9 +6,9 @@ import { SITE_URL } from "./site";
 
 export const BUSINESS_ENQUIRY = "/business-enquiry";
 export const B2B_AREAS = [
-  ...MA_CITIES.map(a => ({ slug: a.slug, name: `${a.name}, MA`, areas: a.areas, context: a.localContext, launch: true })),
-  ...NY_AREAS.map(a => ({ slug: a.slug, name: a.shortLocation, areas: a.areas, context: a.localContext, launch: false })),
-  ...NORTHEAST_AREAS.map(a => ({ slug: a.slug, name: a.shortLocation, areas: a.areas, context: a.localContext, launch: false })),
+  ...MA_CITIES.map(a => ({ slug: a.slug, name: `${a.name}, MA`, areas: a.areas, context: a.localContext, launch: false, indexed: true })),
+  ...NY_AREAS.map(a => ({ slug: a.slug, name: a.shortLocation, areas: a.areas, context: a.localContext, launch: ["new-york-ny", "manhattan-ny", "brooklyn-ny", "queens-ny", "bronx-ny", "staten-island-ny"].includes(a.slug), indexed: ["new-york-ny", "manhattan-ny", "brooklyn-ny", "queens-ny", "bronx-ny", "staten-island-ny"].includes(a.slug) })),
+  ...NORTHEAST_AREAS.map(a => ({ slug: a.slug, name: a.shortLocation, areas: a.areas, context: a.localContext, launch: false, indexed: false })),
 ];
 export const B2B_SERVICES = {
   "turnover-rekeying": {

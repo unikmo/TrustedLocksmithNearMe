@@ -2,13 +2,13 @@ import Link from "next/link";
 
 
 const POPULAR_LOCATIONS = [
+  ["Brooklyn", "/brooklyn-ny"],
+  ["New York City", "/new-york-ny"],
+  ["Manhattan", "/manhattan-ny"],
+  ["Queens", "/queens-ny"],
   ["Boston", "/boston-ma"],
   ["Cambridge", "/cambridge-ma"],
   ["Newton", "/newton-ma"],
-  ["New York City", "/new-york-ny"],
-  ["Manhattan", "/manhattan-ny"],
-  ["Brooklyn", "/brooklyn-ny"],
-  ["Queens", "/queens-ny"],
   ["Jersey City", "/jersey-city-nj"],
   ["Newark, NJ", "/newark-nj"],
   ["Philadelphia", "/philadelphia-pa"],
@@ -34,6 +34,8 @@ export function Footer() {
           <FooterColumn
             title="Explore"
             links={[
+              { label: "Keys Happen NYC", href: "/nyc" },
+              { label: "Property portal", href: "/property-portal" },
               { label: "Free Keys Happen Plan", href: "/keys-happen" },
               { label: "Membership proposal", href: "/pricing" },
               { label: "Digital concierge", href: "/concierge" },

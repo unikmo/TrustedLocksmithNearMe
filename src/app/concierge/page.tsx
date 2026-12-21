@@ -28,6 +28,11 @@ export default async function Concierge({searchParams}:{searchParams: Promise<{n
       <a className="inline-flex min-h-11 items-center rounded-full bg-brass px-4 py-2.5 text-sm font-semibold text-ink" href={`mailto:${SITE.contactEmail}?subject=${encodeURIComponent(item.subject)}&body=${encodeURIComponent("My city/ZIP: \nMy question (no access codes or sensitive documents): \n")}`}>Ask about this option →</a>
     </article>)}
    </div>
+   <div className="mt-9 rounded-2xl border border-line bg-surface p-6">
+     <h2 className="font-display text-2xl">Back inside? Think about leaving the key behind.</h2>
+     <p className="mt-3 text-sm leading-6 text-parchment-dim">A smart lock with a code means no key to forget. No need to decide on the doorstep. Look when you are ready.</p>
+     <Link href="/nyc" className="mt-4 inline-block text-brass underline">Smart locks in New York City →</Link>
+   </div>
    <div className="mt-9 rounded-xl border border-line p-5 text-sm leading-7 text-parchment-dim">
      <strong className="text-parchment">Important:</strong> Email is not monitored as an emergency dispatch service. Do not assume a provider or appointment is confirmed. For urgent safety or medical emergencies, contact local emergency services. Never send door codes, spare-key locations or identity documents in an initial enquiry.
    </div>

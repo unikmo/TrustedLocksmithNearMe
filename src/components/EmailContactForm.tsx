@@ -2,9 +2,9 @@
 
 import { FormEvent, useState } from 'react'
 
-const topics = ['General question', 'Turnover rekey', 'Specialist assessment', 'Business account support', 'Billing', 'Provider', 'Trust & safety', 'Privacy request', 'Legal question']
+const topics = ['General question', 'Smart lock (Brooklyn)', 'Turnover rekey', 'Specialist assessment', 'Business account support', 'Billing', 'Provider', 'Trust & safety', 'Privacy request', 'Legal question']
 
-export function EmailContactForm() {
+export function EmailContactForm({ defaultTopic }: { defaultTopic?: string } = {}) {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   const [error, setError] = useState('')
 
@@ -51,7 +51,7 @@ export function EmailContactForm() {
         <input name="email" type="email" required maxLength={254} autoComplete="email" className="field" />
       </label>
       <label className="block"><span className="mb-2 block font-mono text-[10px] uppercase tracking-[0.14em] text-parchment-dim">Topic</span>
-        <select name="topic" className="field">
+        <select name="topic" className="field" defaultValue={defaultTopic}>
           {topics.map(t => <option key={t}>{t}</option>)}
         </select>
       </label>
