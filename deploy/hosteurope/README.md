@@ -1,0 +1,47 @@
+# Hosting on HostEurope (cPanel)
+
+Trusted Locksmith is hosted on HostEurope only. The site is built on GitHub, uploaded
+as one package, and run as a Node.js process that Apache forwards the domain to.
+This is the method HRdelta already uses on HostEurope.
+
+## Check first (cPanel / SSH)
+- SSH access works, and `flock` exists: `command -v flock`
+- Node.js 22 (20.9 at least): `node -v`. Note the full path: `command -v node`
+- Port 3201 is free: `ss -ltn | grep 3201` shows nothing
+- Enough memory for one more Node app
+- `.htaccess` can proxy with `[P]` (it does if HRdelta runs on the same account)
+
+Stop if one of these fails. Do not change other sites or their cron jobs.
+
+## Build the package
+On GitHub: Actions > "Build HostEurope package" > Run workflow. Download `tlnm-site`
+and unzip it to get `tlnm-site.tar.gz`. Set the two `NEXT_PUBLIC_SUPABASE_*`
+repository variables first, or sign-in will not work.
+
+## First install
+1. Create a private folder outside `public_html`, for example `~/tlnm`.
+2. Upload `tlnm-site.tar.gz`, `deploy.sh`, `watchdog.sh` into it.
+3. Copy `env.example` to `~/tlnm/app.env`, fill it in, then `chmod 600 app.env`.
+4. `chmod 700 deploy.sh watchdog.sh && ./deploy.sh tlnm-site.tar.gz`
+5. Add the cron job (every minute), with your real paths:
+   `* * * * * NODE_BIN=/full/path/to/node /bin/bash /home/USER/tlnm/watchdog.sh`
+6. Check on the server: `curl -sI http://127.0.0.1:3201/` returns 200.
+7. Back up the domain's `.htaccess`, then add the lines from `htaccess.txt` at the top.
+8. Check https://trustedlocksmithnearme.com/nyc and send one test message from /contact.
+
+## Update
+Build a new package, upload it, run `./deploy.sh tlnm-site.tar.gz`. The site is
+down for up to a minute while cron restarts it.
+
+## Roll back
+`ln -sfn ~/tlnm/releases/OLDER ~/tlnm/current && kill $(cat ~/tlnm/run/pid)`
+To take the site off the proxy, restore the `.htaccess` backup.
+
+## Scheduled job
+The provider outreach email ran as a Vercel cron. It is off unless
+`PROVIDER_OUTREACH_ENABLED` is set. If you switch it on, add `CRON_SECRET` to
+`app.env` and this cron (weekdays 15:00 UTC; convert to the server's time zone):
+`0 15 * * 1-5 curl -fsS -H "Authorization: Bearer $(grep ^CRON_SECRET= $HOME/tlnm/app.env | cut -d= -f2-)" http://127.0.0.1:3201/api/provider-outreach/run >/dev/null`
+
+## Logs
+`~/tlnm/run/app.log`
