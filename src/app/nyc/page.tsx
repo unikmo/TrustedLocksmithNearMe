@@ -5,10 +5,10 @@ import { EmailContactForm } from "@/components/EmailContactForm";
 
 export const metadata: Metadata = {
   title: "Keys Happen NYC: Smart Locks and Rekeys in Brooklyn",
-  description: "Thinking about a smart lock in Brooklyn? See what to check and the published labor price, and tell us you're interested. Appointments are not open yet.",
+  description: "Thinking about a smart lock in Brooklyn? See what to check and the published labor price, and tell us you're interested.",
   alternates: { canonical: "/nyc" },
-  openGraph: { type: "website", url: "/nyc", title: "Keys Happen NYC: Smart Locks and Rekeys in Brooklyn", description: "No emergency needed. Smart locks and rekeys, starting in Brooklyn.", images: ["/opengraph-image"] },
-  twitter: { card: "summary_large_image", title: "Keys Happen NYC: Smart Locks and Rekeys in Brooklyn", description: "No emergency needed. Smart locks and rekeys, starting in Brooklyn.", images: ["/opengraph-image"] },
+  openGraph: { type: "website", url: "/nyc", title: "Keys Happen NYC: Smart Locks and Rekeys in Brooklyn", description: "No emergency needed. Smart locks and rekeys in Brooklyn.", images: ["/opengraph-image"] },
+  twitter: { card: "summary_large_image", title: "Keys Happen NYC: Smart Locks and Rekeys in Brooklyn", description: "No emergency needed. Smart locks and rekeys in Brooklyn.", images: ["/opengraph-image"] },
 };
 
 const MOMENTS = [
@@ -31,11 +31,10 @@ export default function Page() {
       <Nav />
       <main>
         <section className="kh-wrap py-14 lg:py-20">
-          <div className="kh-kicker">Keys Happen NYC · Brooklyn hub</div>
+          <div className="kh-kicker">Keys Happen NYC</div>
           <h1 className="kh-heading mt-4">Your next key<br />might be a code.</h1>
           <p className="mt-6 max-w-xl text-xl leading-relaxed">No emergency needed. Just one less key to lose, copy or chase.</p>
           <a href="#interest" className="kh-primary mt-8 rounded-full px-7 py-4 font-bold">Tell us you're interested →</a>
-          <p className="mt-4 text-sm opacity-70">New York City, starting from Brooklyn. Appointments are not open yet.</p>
         </section>
 
         <section className="bg-white/75 py-14">
