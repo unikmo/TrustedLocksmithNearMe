@@ -30,11 +30,16 @@ export default function Page() {
     <div className="kh-theme min-h-screen">
       <Nav />
       <main>
-        <section className="kh-wrap py-14 lg:py-20">
-          <div className="kh-kicker">Keys Happen NYC</div>
-          <h1 className="kh-heading mt-4">Your next key<br />might be a code.</h1>
-          <p className="mt-6 max-w-xl text-xl leading-relaxed">No emergency needed. Just one less key to lose, copy or chase.</p>
-          <a href="#interest" className="kh-primary mt-8 rounded-full px-7 py-4 font-bold">Tell us you're interested →</a>
+        <section className="kh-wrap grid items-center gap-8 py-14 lg:grid-cols-[.9fr_1.1fr] lg:py-20">
+          <div className="min-w-0">
+            <div className="kh-kicker">Keys Happen NYC</div>
+            <h1 className="kh-heading mt-4">Your next key<br />might be a code.</h1>
+            <p className="mt-6 max-w-xl text-xl leading-relaxed">No emergency needed. Just one less key to lose, copy or chase.</p>
+            <a href="#interest" className="kh-primary mt-8 rounded-full px-7 py-4 font-bold">Tell us you're interested →</a>
+          </div>
+          <div className="overflow-hidden rounded-3xl">
+            <img src="/keys-happen/nyc-brownstone-moment.webp" width={1440} height={810} alt="A woman shares a questioning glance with her French bulldog on a brownstone doorstep" className="block h-auto w-full" fetchPriority="high" decoding="async" />
+          </div>
         </section>
 
         <section className="bg-white/75 py-14">
