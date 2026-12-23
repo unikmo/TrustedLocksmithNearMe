@@ -1,11 +1,62 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Nav } from "@/components/Nav";
+import { Footer } from "@/components/Footer";
 import { PAGE_VISUALS } from "@/lib/visuals";
-import type {Metadata} from "next";import Link from "next/link";import {Nav} from "@/components/Nav";import {Footer} from "@/components/Footer";
-export const metadata:Metadata={title:"Business Rekeying and Property Access | TLNM",description:"Lockouts, rekeying, move-in and move-out access support for property managers, real estate teams and other organizations.",alternates:{canonical:"/for-businesses"}};
-const audiences=[["Property managers","Less chasing after a resident calls about a key."],["Real estate teams","A handover worth remembering—for the right reasons."],["Landlords","Fresh tenants without the old key drama."],["Short-term rental hosts","A calmer plan between check-outs and check-ins."],["Facilities and office teams","More confidence when teams and access change."],["Building associations","Fewer unanswered questions about shared doors."],["Student housing","A better plan for the turnover rush."],["Multi-site businesses","Keep repeat work from becoming repeated chaos."]];
-const needs=[["Rekeying","The next tenant deserves a fresh start."],["Lockouts","A door problem shouldn't derail the whole day."],["Lock replacement","A clearer decision before anyone orders hardware."],["Portfolio coordination","One less thread to chase across buildings."]];
-export default function Page(){return <div className="kh-theme min-h-screen"><Nav/><main>
-<section className="kh-wrap grid items-center gap-10 py-16 lg:grid-cols-2"><div><div className="kh-kicker">For businesses</div><h1 className="kh-heading mt-4">Many doors. Fewer headaches.</h1><p className="mt-5 max-w-xl text-lg">One misplaced key can derail a handover. Imagine having the next move already mapped out.</p><div className="mt-7 flex flex-wrap gap-3"><Link className="kh-primary rounded-full px-6 py-3 font-bold" href="/business-enquiry">Explore a smoother handover →</Link><Link className="rounded-full border border-slate-400 px-6 py-3 font-semibold" href="#who">Find your use case</Link></div><p className="mt-4 text-xs opacity-70">Pilot enquiries only. Availability and appointments require separate confirmation.</p></div><div className="overflow-hidden rounded-3xl"><img src={PAGE_VISUALS.propertyManagers.src} alt={PAGE_VISUALS.propertyManagers.alt} className="aspect-[4/3] w-full object-cover"/></div></section>
-<section className="bg-white/75 py-16" id="who"><div className="kh-wrap"><h2 className="text-center text-4xl font-black">Which key headache sounds familiar?</h2><div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{audiences.map(([a,b])=><article key={a} className="kh-card rounded-2xl border p-6"><h3 className="text-xl font-bold">{a}</h3><p className="mt-3 text-sm opacity-75">{b}</p></article>)}</div></div></section>
-<section className="kh-wrap py-16"><h2 className="text-center text-4xl font-black">Every door has a story. Some need a better ending.</h2><div className="mt-8 grid gap-5 md:grid-cols-2">{needs.map(([a,b])=><article key={a} className="kh-card rounded-2xl border p-6"><h3 className="text-xl font-bold">{a}</h3><p className="mt-2 opacity-75">{b}</p></article>)}</div></section>
-<section className="bg-lime-100 py-16"><div className="kh-wrap"><h2 className="text-4xl font-black">Less chasing. More knowing what's next.</h2><div className="mt-8 grid gap-5 md:grid-cols-4">{[["1","Request","Identify the property and work needed."],["2","Scope","Review the estimated standard service or itemized quote."],["3","Approve","Confirm authorized price and availability separately."],["4","Complete","Record work and approve optional follow-up later."]].map(([n,a,b])=><div key={n}><span className="text-3xl font-black">{n}.</span><h3 className="mt-2 text-xl font-bold">{a}</h3><p className="mt-2 text-sm">{b}</p></div>)}</div><p className="mt-8 text-sm">No surprise add-ons. Optional recommendations belong in a separate written quote, with room to consider them. Read how authorization works in the FAQ.</p><Link className="kh-primary mt-8 inline-flex rounded-full px-7 py-3 font-bold" href="/business-enquiry">Explore a smoother handover →</Link></div></section>
-<section className="kh-wrap pb-14"><div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6"><div><h2 className="text-xl font-extrabold">Curious about the details?</h2><p className="mt-1 text-sm text-slate-600">Prices, practical questions, and the fine print worth knowing.</p></div><Link href="/faq" className="font-bold underline">Explore the FAQ →</Link></div></section></main><Footer/></div>}
+import { SITE } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Property Services | Scheduled Smart Locks and Rekeys",
+  description: "Plan scheduled lock, key and smart-lock work for managed properties, real estate handovers and short-term rentals. Coverage and appointments require confirmation.",
+  alternates: { canonical: "/for-businesses" },
+};
+
+const audiences = [
+  ["/for-property-managers", "Property managers", "Tenant changes, rekeys and access updates across managed homes and buildings."],
+  ["/for-real-estate-agents", "Real estate agents", "A smoother move-in, listing preparation and key handover for buyers and sellers."],
+  ["/for-short-term-rentals", "Short-term rental operators", "Plan smart-lock setup, guest access and turnover changes around your calendar."],
+] as const;
+const steps = [
+  ["Describe the work", "Tell us the city or ZIP code, property type, general scope, who can authorize the work and your preferred timing."],
+  ["Confirm the details", "Before a job can proceed, scope, qualified local coverage, timing and written pricing must be confirmed."],
+  ["Arrange the work", "Where verified local providers are available, the planned approach is to coordinate authorized work and the handover with them."],
+] as const;
+const contactHref = "mailto:" + SITE.contactEmail + "?subject=" + encodeURIComponent("Trusted Locksmith — Planned property access");
+
+export default function Page() {
+  return (
+    <div className="kh-theme min-h-screen"><Nav/><main>
+      <section className="kh-wrap grid items-center gap-10 py-16 lg:grid-cols-2">
+        <div>
+          <div className="kh-kicker">Property services</div>
+          <h1 className="kh-heading mt-4">One contact for your property’s keys.</h1>
+          <p className="mt-5 max-w-xl text-lg">Plan ahead for rekeys, scheduled smart-lock work and access changes. Keep the handover moving with a clearer next step.</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a className="kh-primary rounded-full px-6 py-3 font-bold" href={contactHref}>Email us about property planning →</a>
+            <Link className="rounded-full border border-slate-400 px-6 py-3 font-semibold" href="#who">Find your use case</Link>
+          </div>
+          <p className="mt-4 text-sm opacity-75">Opens your email app for general planning. Online property requests and appointments are not open. Coverage and scheduling must be confirmed before any commitment.</p>
+        </div>
+        <div className="overflow-hidden rounded-3xl"><img src={PAGE_VISUALS.propertyManagers.src} alt={PAGE_VISUALS.propertyManagers.alt} className="aspect-[4/3] w-full object-cover"/></div>
+      </section>
+      <section className="bg-white/75 py-16" id="who"><div className="kh-wrap">
+        <h2 className="text-4xl font-black">Smarter access for the way you work.</h2>
+        <div className="mt-9 grid gap-5 md:grid-cols-3">{audiences.map(([href,title,description])=>
+          <Link key={href} href={href} className="kh-card rounded-2xl border p-7"><h3 className="text-xl font-bold">{title} →</h3><p className="mt-3 opacity-75">{description}</p></Link>
+        )}</div>
+      </div></section>
+      <section className="kh-wrap py-16">
+        <h2 className="text-4xl font-black">Local work, thoughtfully planned.</h2>
+        <p className="mt-5 max-w-3xl text-lg">We are building a model for scheduled work with qualified independent locksmith partners across the United States. This is not nationwide live service: each location and job must have verified coverage before work can be arranged.</p>
+        <div className="mt-8 grid gap-5 md:grid-cols-3">{steps.map(([title,description],index)=>
+          <article key={title} className="kh-card rounded-2xl border p-6"><span className="text-2xl font-black">{index+1}.</span><h3 className="mt-2 text-xl font-bold">{title}</h3><p className="mt-2 opacity-75">{description}</p></article>
+        )}</div>
+        <p className="mt-7 text-sm opacity-75">Never include door codes, passwords, private resident information or spare-key locations in an email. Do not make a property-access change without the necessary authority.</p>
+      </section>
+      <section className="bg-lime-100 py-14"><div className="kh-wrap flex flex-wrap items-center justify-between gap-6">
+        <div><h2 className="text-3xl font-black">Planning the next handover?</h2><p className="mt-3 max-w-xl">Discuss the concept by email or explore scope, pricing and authorization in the FAQ. No bookings are accepted through this page.</p></div>
+        <div className="flex flex-wrap gap-4"><a className="kh-primary rounded-full px-6 py-3 font-bold" href={contactHref}>Email us →</a><Link href="/faq" className="rounded-full border border-slate-400 px-6 py-3 font-semibold">Explore the FAQ →</Link></div>
+      </div></section>
+    </main><Footer/></div>
+  );
+}

@@ -3,7 +3,9 @@ import assert from "node:assert/strict";
 const file = (p) => readFileSync(p, "utf8");
 const expected = {
   "src/app/page.tsx": ["Keys happen.", "A little foresight. A lot less drama."],
-  "src/app/for-businesses/page.tsx": ["Many doors. Fewer headaches."],
+  "src/app/for-businesses/page.tsx": ["One contact for your property’s keys.", "Online property requests and appointments are not open."]
+  , "src/app/keys-happen-live/page.tsx": ["Keys Happen Live — Brooklyn", "Leave with smarter keys.", "Event in development.", "This is not event registration"]
+  , "src/app/for-short-term-rentals/page.tsx": ["Smarter keys for every guest handover.", "Online property requests and appointments are not open."],
   "src/app/for-locksmiths/page.tsx": ["More jobs that fit. Less chasing leads."],
   "src/app/keys-happen/page.tsx": ["Your future self will thank you."],
   "src/app/pricing/page.tsx": ["An extra cushion?", "Enrollment closed"],
@@ -35,6 +37,13 @@ for(const [path,phrases] of Object.entries(expected)) {
   const text=file(path);
   for(const phrase of phrases) assert.ok(text.includes(phrase), `${path} is missing ${JSON.stringify(phrase)}`);
 }
+const home=file("src/app/page.tsx");
+assert.ok(!home.includes('href="/property-portal"'), "Home must not promote the portal");
+for (const asset of ["/brownstone-dog-keys-hero.png", "/keys-happen/empty-pockets.webp"]) assert.ok(home.includes(asset), "Keep campaign imagery");
+assert.ok(file("src/app/nyc/page.tsx").includes("/keys-happen/nyc-brownstone-moment.webp"), "Keep NYC campaign imagery");
+const nav=file("src/components/Nav.tsx");
+for (const route of ["/for-businesses", "/keys-happen-live"]) assert.ok(nav.includes(route), `Navigation missing ${route}`);
+assert.ok(!nav.includes("/property-portal"), "Public navigation must not promote the portal");
 const config=file("next.config.ts");
 assert.ok(!config.includes('source: "/pricing"'), "Pricing must remain public");
 assert.ok(file("src/lib/business-only.ts").includes('"book"'), "Booking must stay closed");

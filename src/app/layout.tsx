@@ -6,27 +6,27 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "TLNM | Keys happen. Have a plan.",
+    default: "TLNM | Keys happen. Keep life moving.",
     template: `%s | ${SITE.brandName}`,
   },
   description:
-    "Create a free household Keys Happen backup plan and explore clear, no-pressure locksmith and business property-access guidance. Service availability requires confirmation.",
+    "Plan smarter access for homes, rentals and properties, explore Keys Happen Live and create a free household backup plan. Local coverage requires confirmation.",
   applicationName: SITE.brandName,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: SITE.brandName,
-    title: "TLNM | Keys happen. Have a plan.",
+    title: "TLNM | Keys happen. Keep life moving.",
     description:
-      "Free Keys Happen household planning and transparent locksmith scopes, plus business rekeying guidance. Availability and appointments require confirmation.",
+      "Smarter access for homes and properties, plus Keys Happen Live community education. Local coverage and scheduling require confirmation.",
     url: SITE.url,
     images: ["/opengraph-image"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "TLNM | Keys happen. Have a plan.",
+    title: "TLNM | Keys happen. Keep life moving.",
     description:
-      "Make a free household backup plan and find clear next steps without pressure.",
+      "Explore property access planning, smart locks and the planned Keys Happen Live community event.",
     images: [PAGE_VISUALS.services.src],
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large", "max-video-preview": -1 } },
@@ -45,16 +45,14 @@ const organizationSchema = {
     "@id": `${SITE.url}/#brand`,
     name: SITE.brandName,
   },
-  areaServed: {
-    "@type": "AdministrativeArea",
-    name: SITE.launchMarket,
-  },
   knowsAbout: [
     "managed-property resident access requests",
     "lock rekeying",
     "residential lock changes",
     "smart lock installation",
-    "locksmith marketplace services",
+    "scheduled locksmith coordination",
+    "community key and smart-lock education",
+    "short-term rental guest access planning",
     "property-manager turnover rekey workflows",
     "landlord tenant-turnover rekeying",
     "move-in rekeying after real-estate closings",

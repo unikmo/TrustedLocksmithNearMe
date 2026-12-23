@@ -27,7 +27,7 @@ export function Footer() {
               <span className="text-sm">Trusted Locksmith</span>
             </Link>
             <p className="mt-4 max-w-sm text-[15px] leading-6 text-parchment-dim">
-              Keys happen. Have a plan. Start free, compare clear prices, and choose the next step without pressure. Locksmith work, where available, is performed by independent providers.
+              Keys happen. Keep life moving. Plan smarter access at home and across properties. Locksmith work can be arranged only where qualified independent local providers and coverage are confirmed.
             </p>
           </div>
 
@@ -35,11 +35,11 @@ export function Footer() {
             title="Explore"
             links={[
               { label: "Keys Happen NYC", href: "/nyc" },
-              { label: "Property portal", href: "/property-portal" },
+              { label: "Property services", href: "/for-businesses" },
+              { label: "Keys Happen Live", href: "/keys-happen-live" },
               { label: "Free Keys Happen Plan", href: "/keys-happen" },
               { label: "Membership proposal", href: "/pricing" },
               { label: "Digital concierge", href: "/concierge" },
-              { label: "Business enquiry", href: "/business-enquiry" },
               { label: "Services & prices", href: "/services" },
               { label: "How it works", href: "/how-it-works" },
               { label: "FAQ", href: "/faq" },
@@ -50,17 +50,17 @@ export function Footer() {
             title="For businesses & providers"
             links={[
               { label: "About", href: "/about" },
-              { label: "For businesses", href: "/for-businesses" },
               { label: "For locksmiths", href: "/for-locksmiths" },
               { label: "Property managers", href: "/for-property-managers" },
               { label: "Real estate agents", href: "/for-real-estate-agents" },
+              { label: "Short-term rental operators", href: "/for-short-term-rentals" },
               { label: "Contact", href: "/contact" },
             ]}
           />
         </div>
 
         <div className="mt-8 border-t border-line/70 pt-6">
-          <div className="font-mono text-[10px] uppercase tracking-[.14em] text-parchment-dim">Location guides · availability must be confirmed</div>
+          <div className="font-mono text-[10px] uppercase tracking-[.14em] text-parchment-dim">Location guides only · not confirmed service coverage</div>
           <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
             {POPULAR_LOCATIONS.map(([label, href]) => (
               <Link key={href} href={href} className="text-parchment-dim transition hover:text-parchment">{label}</Link>

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { EmailContactForm } from "@/components/EmailContactForm";
 
 export const metadata: Metadata = {
-  title: "Keys Happen NYC: Smart Locks and Rekeys in Brooklyn",
-  description: "Thinking about a smart lock in Brooklyn? See what to check and the published labor price, and tell us you're interested.",
+  title: "Keys Happen NYC: Smart Locks and Rekeys",
+  description: "Thinking about a smart lock in New York City? Explore door compatibility, rekeys and backup planning.",
   alternates: { canonical: "/nyc" },
-  openGraph: { type: "website", url: "/nyc", title: "Keys Happen NYC: Smart Locks and Rekeys in Brooklyn", description: "No emergency needed. Smart locks and rekeys in Brooklyn.", images: ["/opengraph-image"] },
+  openGraph: { type: "website", url: "/nyc", title: "Keys Happen NYC: Smart Locks and Rekeys in Brooklyn", description: "No emergency needed. Explore smart locks and rekeys in New York City.", images: ["/opengraph-image"] },
   twitter: { card: "summary_large_image", title: "Keys Happen NYC: Smart Locks and Rekeys in Brooklyn", description: "No emergency needed. Smart locks and rekeys in Brooklyn.", images: ["/opengraph-image"] },
 };
 
@@ -82,6 +83,8 @@ export default function Page() {
             <p className="mt-3">Same lock, new key. The published price is $75 including travel and the first standard cylinder, then $29 for each additional one. It also makes a fresh start to give a new homeowner; gift vouchers are not available yet.</p>
           </div>
         </section>
+
+        <section className="kh-wrap pb-14"><div className="kh-card rounded-3xl border p-8"><h2 className="text-2xl font-bold">Keys Happen Live — Brooklyn</h2><p className="mt-3">We are planning a community event with key stories, smart-lock demonstrations and practical ways to make life a little easier.</p><Link href="/keys-happen-live" className="mt-5 inline-flex font-bold underline">Explore the event concept →</Link></div></section>
 
         <section id="interest" className="bg-lime-100 py-14">
           <div className="kh-wrap max-w-2xl">
