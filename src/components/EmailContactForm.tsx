@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from 'react'
 
-const topics = ['General question', 'Smart lock (Brooklyn)', 'Turnover rekey', 'Specialist assessment', 'Business account support', 'Billing', 'Provider', 'Trust & safety', 'Privacy request', 'Legal question']
+const topics = ['General question', 'Smart lock (NYC)', 'Turnover rekey', 'Specialist assessment', 'Business account support', 'Billing', 'Provider', 'Trust & safety', 'Privacy request', 'Legal question']
 
 export function EmailContactForm({ defaultTopic }: { defaultTopic?: string } = {}) {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')

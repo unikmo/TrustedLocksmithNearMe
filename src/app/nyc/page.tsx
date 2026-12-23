@@ -90,7 +90,7 @@ export default function Page() {
           <div className="kh-wrap max-w-2xl">
             <h2 className="text-4xl font-black">Want one? Tell us about your door.</h2>
             <p className="mt-4">Send your ZIP code and the lock you have or want. This is not a booking. Never send door codes, passwords or spare-key locations.</p>
-            <EmailContactForm defaultTopic="Smart lock (Brooklyn)" />
+            <EmailContactForm defaultTopic="Smart lock (NYC)" />
           </div>
         </section>
       </main>

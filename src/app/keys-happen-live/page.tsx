@@ -8,6 +8,8 @@ export const metadata: Metadata = {
   title: "Keys Happen Live — Brooklyn",
   description: "A planned community event in Brooklyn exploring everyday key problems, smart locks and practical backup plans.",
   alternates: { canonical: "/keys-happen-live" },
+  openGraph: { type: "website", url: "/keys-happen-live", title: "Keys Happen Live — Brooklyn", description: "A planned community event with comedy, key stories, challenges and smart-lock demonstrations.", images: ["/keys-happen/empty-pockets.webp"] },
+  twitter: { card: "summary_large_image", title: "Keys Happen Live — Brooklyn", description: "A planned community event with comedy, key stories, challenges and smart-lock demonstrations.", images: ["/keys-happen/empty-pockets.webp"] },
 };
 
 const activities = [

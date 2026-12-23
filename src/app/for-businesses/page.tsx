@@ -9,6 +9,8 @@ export const metadata: Metadata = {
   title: "Property Services | Scheduled Smart Locks and Rekeys",
   description: "Plan scheduled lock, key and smart-lock work for managed properties, real estate handovers and short-term rentals. Coverage and appointments require confirmation.",
   alternates: { canonical: "/for-businesses" },
+  openGraph: { type: "website", url: "/for-businesses", title: "Property Services | Scheduled Smart Locks and Rekeys", description: "Planned property access work for managers, real estate agents and rental operators. Local coverage must be verified.", images: [PAGE_VISUALS.propertyManagers.src] },
+  twitter: { card: "summary_large_image", title: "Property Services | Scheduled Smart Locks and Rekeys", description: "Planned property access work for managers, real estate agents and rental operators. Local coverage must be verified.", images: [PAGE_VISUALS.propertyManagers.src] },
 };
 
 const audiences = [
@@ -18,7 +20,7 @@ const audiences = [
 ] as const;
 const steps = [
   ["Describe the work", "Tell us the city or ZIP code, property type, general scope, who can authorize the work and your preferred timing."],
-  ["Confirm the details", "Before a job can proceed, scope, qualified local coverage, timing and written pricing must be confirmed."],
+  ["Confirm the details", "Before a job can proceed, confirm local coverage, provider acceptance, applicable credentials and insurance, timing, written scope and pricing."],
   ["Arrange the work", "Where verified local providers are available, the planned approach is to coordinate authorized work and the handover with them."],
 ] as const;
 const contactHref = "mailto:" + SITE.contactEmail + "?subject=" + encodeURIComponent("Trusted Locksmith — Planned property access");
