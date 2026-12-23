@@ -4,7 +4,7 @@ const file = (p) => readFileSync(p, "utf8");
 const expected = {
   "src/app/page.tsx": ["Keys happen.", "A little foresight. A lot less drama."],
   "src/app/for-businesses/page.tsx": ["One contact for your property’s keys.", "Online property requests and appointments are not open."]
-  , "src/app/keys-happen-live/page.tsx": ["Keys Happen Live — Brooklyn", "Leave with smarter keys.", "Event in development.", "This is not event registration"]
+  , "src/app/keys-happen-live/page.tsx": ["Keys Happen Live — Brooklyn", "Leave with smarter keys.", "Event in development.", "This is not event registration", "Pocket-Pat Challenge", "Smart-lock demonstrations", "/keys-happen/empty-pockets.webp"]
   , "src/app/for-short-term-rentals/page.tsx": ["Smarter keys for every guest handover.", "Online property requests and appointments are not open."],
   "src/app/for-locksmiths/page.tsx": ["More jobs that fit. Less chasing leads."],
   "src/app/keys-happen/page.tsx": ["Your future self will thank you."],

@@ -8,8 +8,8 @@ export const metadata: Metadata = {
   title: "Keys Happen NYC: Smart Locks and Rekeys",
   description: "Thinking about a smart lock in New York City? Explore door compatibility, rekeys and backup planning.",
   alternates: { canonical: "/nyc" },
-  openGraph: { type: "website", url: "/nyc", title: "Keys Happen NYC: Smart Locks and Rekeys in Brooklyn", description: "No emergency needed. Explore smart locks and rekeys in New York City.", images: ["/opengraph-image"] },
-  twitter: { card: "summary_large_image", title: "Keys Happen NYC: Smart Locks and Rekeys in Brooklyn", description: "No emergency needed. Smart locks and rekeys in Brooklyn.", images: ["/opengraph-image"] },
+  openGraph: { type: "website", url: "/nyc", title: "Keys Happen NYC: Smart Locks and Rekeys", description: "Explore smart locks and rekey planning in New York City.", images: ["/opengraph-image"] },
+  twitter: { card: "summary_large_image", title: "Keys Happen NYC: Smart Locks and Rekeys", description: "Explore smart locks and rekey planning in New York City.", images: ["/opengraph-image"] },
 };
 
 const MOMENTS = [
