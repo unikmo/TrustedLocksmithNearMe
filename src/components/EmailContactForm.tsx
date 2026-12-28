@@ -25,7 +25,7 @@ export function EmailContactForm({ defaultTopic }: { defaultTopic?: string } = {
       form.reset()
       setStatus('sent')
     } catch (e) {
-      setError(e instanceof Error && e.message ? e.message : 'Your message could not be sent. Please try again or email hello@trustedlocksmithnearme.com.')
+      setError(e instanceof Error && e.message ? e.message : 'Your message could not be sent. Please try again or use the contact page.')
       setStatus('error')
     }
   }
@@ -35,8 +35,7 @@ export function EmailContactForm({ defaultTopic }: { defaultTopic?: string } = {
       <div className="mt-5 rounded-xl border border-verdigris/30 bg-verdigris/10 px-4 py-4 text-sm text-verdigris" role="status" aria-live="polite">
         <h3 className="font-semibold">Thank you. Your message is with us.</h3>
         <p className="mt-2 leading-6">
-          We will reply by email, usually within two working days. If you do not hear from us, check your spam folder or write to{' '}
-          <a className="underline" href="mailto:hello@trustedlocksmithnearme.com">hello@trustedlocksmithnearme.com</a>.
+          We will reply by email, usually within two working days. If you do not hear from us, check your spam folder or send another message from the contact page.
         </p>
       </div>
     )

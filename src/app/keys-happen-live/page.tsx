@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { SITE } from "@/lib/site";
+import { LiveInquiryForm } from "@/components/IntakeForms";
 
 export const metadata: Metadata = {
   title: "Keys Happen Live — Brooklyn",
@@ -20,8 +20,6 @@ const activities = [
   ["Meet local locksmiths", "Planned conversations with local experts about smarter access and practical prevention."],
   ["Music & event host", "Music and an MC are part of the planned live experience."],
 ] as const;
-const contactHref = "mailto:" + SITE.contactEmail + "?subject=" + encodeURIComponent("Keys Happen Live — Brooklyn partnership");
-
 export default function Page() {
   return (
     <div className="kh-theme min-h-screen"><Nav/><main>
@@ -40,7 +38,7 @@ export default function Page() {
         <p className="mt-5 text-sm opacity-75">Sponsor giveaways may be included if support is secured. Program elements are subject to confirmation.</p>
       </section>
       <section className="bg-white/75 py-14"><div className="kh-wrap grid items-start gap-8 md:grid-cols-[1.2fr_.8fr]">
-        <div><h2 className="text-4xl font-black">Help bring it to Brooklyn.</h2><p className="mt-4 max-w-xl text-lg">We welcome conversations with local locksmiths, community groups and potential event sponsors interested in approachable key and smart-lock education.</p><a href={contactHref} className="kh-primary mt-7 inline-flex rounded-full px-7 py-3 font-bold">Email us about participation →</a><p className="mt-3 text-sm opacity-75">Opens your email app. This is not event registration, a reservation or a confirmed partnership.</p></div>
+        <div><h2 className="text-4xl font-black">Help bring it to Brooklyn.</h2><p className="mt-4 max-w-xl text-lg">Send an RSVP or sponsor Keys Happen Live. Sponsorship checkout is in USD by card or US bank account. This is not event registration, a reservation or a confirmed partnership.</p><LiveInquiryForm /></div>
         <div className="kh-card rounded-3xl border p-7"><h3 className="text-2xl font-bold">A little preparation today.</h3><p className="mt-3">You don't have to wait for the event to make a household backup plan.</p><Link href="/keys-happen" className="mt-5 inline-flex font-bold underline">Make my free plan →</Link></div>
       </div></section>
     </main><Footer/></div>

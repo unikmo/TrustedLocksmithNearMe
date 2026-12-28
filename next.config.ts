@@ -1,6 +1,28 @@
 import type { NextConfig } from "next";
 
+const noindex = [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }];
+const privateSources = [
+  "/login",
+  "/sign-in",
+  "/signup",
+  "/property-manager",
+  "/property-manager/:path*",
+  "/property-portal",
+  "/property-portal/:path*",
+  "/admin",
+  "/admin/:path*",
+  "/provider",
+  "/provider/:path*",
+  "/providers/claim",
+  "/providers/register",
+  "/auth/:path*",
+  "/api/:path*",
+  "/checkout",
+  "/checkout/:path*",
+];
+
 const nextConfig: NextConfig = {
+  serverExternalPackages: ["mysql2"],
   async redirects() {
     return [
       { source: "/book", destination: "/business-enquiry", permanent: false },
@@ -8,7 +30,7 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
-    return ["/login", "/signup", "/property-manager/:path*", "/admin/:path*", "/provider/:path*", "/providers/claim", "/providers/register", "/auth/:path*"].map(source => ({ source, headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }));
+    return privateSources.map((source) => ({ source, headers: noindex }));
   },
   images: {
     remotePatterns: [

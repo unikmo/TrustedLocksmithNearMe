@@ -1,0 +1,12 @@
+# Domain .htaccess for trustedlocksmithnearme.com. Change 3201 if the port is taken.
+RewriteEngine On
+RewriteRule ^\.well-known/ - [L]
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://trustedlocksmithnearme.com%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTP_HOST} ^www\.trustedlocksmithnearme\.com$ [NC]
+RewriteRule ^ https://trustedlocksmithnearme.com%{REQUEST_URI} [R=301,L]
+<IfModule mod_headers.c>
+  SetEnvIf Request_URI "^/(admin|provider|property-portal|property-manager|sign-in|login|signup|api|checkout)(/|$)" TLNM_NOINDEX
+  Header always set X-Robots-Tag "noindex, nofollow, noarchive" env=TLNM_NOINDEX
+</IfModule>
+RewriteRule ^(.*)$ http://127.0.0.1:3201/$1 [P,L]

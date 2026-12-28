@@ -27,7 +27,10 @@ export function Footer() {
               <span className="text-sm">Trusted Locksmith</span>
             </Link>
             <p className="mt-4 max-w-sm text-[15px] leading-6 text-parchment-dim">
-              Keys happen. Keep life moving. Plan smarter access at home and across properties. Locksmith work can be arranged only where qualified independent local providers and coverage are confirmed.
+              Keys happen. Keep life moving. Plan smarter access at home and across properties. Independent participating providers perform field locksmith work where coverage is confirmed.
+            </p>
+            <p className="mt-3 max-w-sm text-[13px] leading-6 text-parchment-dim">
+              Operated by TSquare Ventures LLC, a Wyoming limited liability company (filing ID 2026-002072750). Contact the team through the contact page.
             </p>
           </div>
 

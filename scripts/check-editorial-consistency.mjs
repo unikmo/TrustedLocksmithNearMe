@@ -3,12 +3,12 @@ import assert from "node:assert/strict";
 const file = (p) => readFileSync(p, "utf8");
 const expected = {
   "src/app/page.tsx": ["Keys happen.", "A little foresight. A lot less drama."],
-  "src/app/for-businesses/page.tsx": ["One contact for your property’s keys.", "Online property requests and appointments are not open."]
+  "src/app/for-businesses/page.tsx": ["One contact for your property’s keys.", "Scheduled B2B property and turnover bookings"]
   , "src/app/keys-happen-live/page.tsx": ["Keys Happen Live — Brooklyn", "Leave with smarter keys.", "Event in development.", "This is not event registration", "Pocket-Pat Challenge", "Smart-lock demonstrations", "/keys-happen/empty-pockets.webp"]
   , "src/app/for-short-term-rentals/page.tsx": ["Smarter keys for every guest handover.", "Online property requests and appointments are not open."],
   "src/app/for-locksmiths/page.tsx": ["More jobs that fit. Less chasing leads."],
   "src/app/keys-happen/page.tsx": ["Your future self will thank you."],
-  "src/app/pricing/page.tsx": ["An extra cushion?", "Enrollment closed"],
+  "src/app/pricing/page.tsx": ["An extra cushion?", "Proposed pilot · Enrollment not yet open"],
   "src/app/for-property-managers/page.tsx": ["One less thing for your tenants to call you about."],
   "src/app/landlords/page.tsx": ["Fresh start. Fewer key dramas."],
   "src/app/for-real-estate-agents/page.tsx": ["A great closing deserves a smooth handover."],

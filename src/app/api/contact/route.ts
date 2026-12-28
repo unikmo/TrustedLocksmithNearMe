@@ -55,7 +55,7 @@ export async function POST(req: NextRequest) {
   const c = config()
   if (!c.host || !c.user || !c.pass || !emailPattern.test(c.to)) {
     console.error('contact-mail-not-configured')
-    return NextResponse.json({ error: 'Message delivery is temporarily unavailable. Please email us directly.' }, { status: 503 })
+    return NextResponse.json({ error: 'Message delivery is temporarily unavailable. Please try the contact form again later.' }, { status: 503 })
   }
 
   try {
@@ -77,6 +77,6 @@ export async function POST(req: NextRequest) {
   } catch (error) {
     const code = (error as { code?: unknown })?.code
     console.error('contact-mail-failed', typeof code === 'string' ? code : 'UNKNOWN')
-    return NextResponse.json({ error: 'Your message could not be sent. Please try again or email us directly.' }, { status: 502 })
+    return NextResponse.json({ error: 'Your message could not be sent. Please try again from the contact page.' }, { status: 502 })
   }
 }

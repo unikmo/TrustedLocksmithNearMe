@@ -40,7 +40,7 @@ const page = {
   ["Can I sign up or book a locksmith right now?",
    "The free Keys Happen planner works without signup. New paid household membership, consumer dispatch and website business intake remain closed while the operational backend, provider network and payments undergo verification. The site can explain services and accept a user-sent email enquiry, but an email is never a confirmed appointment."],
   ["Who is behind TLNM?",
-   "TSquare Ventures LLC, a Wyoming limited liability company (filing ID 2026-002072750), operates TLNM. The registered address is 30 N Gould St, Ste R, Sheridan, WY 82801, United States. Reach the team through hello@trustedlocksmithnearme.com. This is the legal operator, not a claim that the company directly performs locksmith fieldwork."]
+   "TSquare Ventures LLC, a Wyoming limited liability company (filing ID 2026-002072750), operates TLNM. The registered address is 30 N Gould St, Ste R, Sheridan, WY 82801, United States. Reach the team through the contact page. This is the legal operator. Independent participating providers perform field locksmith work."]
  ] as const
 };
 export const metadata = businessMetadata(page.title,page.description,"/faq");

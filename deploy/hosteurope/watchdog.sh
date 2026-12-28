@@ -11,6 +11,8 @@ exec 9>"$ROOT/run/lock"
 flock -n 9 || exit 0
 # Keep the log small.
 if [ -f "$ROOT/run/app.log" ] && [ "$(wc -c <"$ROOT/run/app.log")" -gt 5000000 ]; then : >"$ROOT/run/app.log"; fi
+mkdir -p "$ROOT/data"
 cd "$ROOT/current"
 echo $$ >"$ROOT/run/pid"
+export TLNM_SQLITE_PATH="${TLNM_SQLITE_PATH:-$ROOT/data/tlnm.sqlite}"
 exec "$NODE_BIN" --env-file="$ROOT/app.env" server.mjs >>"$ROOT/run/app.log" 2>&1

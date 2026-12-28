@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { PAGE_VISUALS } from "@/lib/visuals";
-import { SITE } from "@/lib/site";
+import { PropertyBookingForm } from "@/components/IntakeForms";
 
 export const metadata: Metadata = {
   title: "Property Services | Scheduled Smart Locks and Rekeys",
@@ -23,8 +23,6 @@ const steps = [
   ["Confirm the details", "Before a job can proceed, confirm local coverage, provider acceptance, applicable credentials and insurance, timing, written scope and pricing."],
   ["Arrange the work", "Where verified local providers are available, the planned approach is to coordinate authorized work and the handover with them."],
 ] as const;
-const contactHref = "mailto:" + SITE.contactEmail + "?subject=" + encodeURIComponent("Trusted Locksmith — Planned property access");
-
 export default function Page() {
   return (
     <div className="kh-theme min-h-screen"><Nav/><main>
@@ -34,10 +32,10 @@ export default function Page() {
           <h1 className="kh-heading mt-4">One contact for your property’s keys.</h1>
           <p className="mt-5 max-w-xl text-lg">Plan ahead for rekeys, scheduled smart-lock work and access changes. Keep the handover moving with a clearer next step.</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <a className="kh-primary rounded-full px-6 py-3 font-bold" href={contactHref}>Email us about property planning →</a>
+            <a className="kh-primary rounded-full px-6 py-3 font-bold" href="#schedule">Schedule a turnover booking →</a>
             <Link className="rounded-full border border-slate-400 px-6 py-3 font-semibold" href="#who">Find your use case</Link>
           </div>
-          <p className="mt-4 text-sm opacity-75">Opens your email app for general planning. Online property requests and appointments are not open. Coverage and scheduling must be confirmed before any commitment.</p>
+          <p className="mt-4 text-sm opacity-75">Scheduled B2B property and turnover bookings can be requested and paid in USD. Coverage still must be confirmed. Independent participating providers perform field locksmith work.</p>
         </div>
         <div className="overflow-hidden rounded-3xl"><img src={PAGE_VISUALS.propertyManagers.src} alt={PAGE_VISUALS.propertyManagers.alt} className="aspect-[4/3] w-full object-cover"/></div>
       </section>
@@ -53,11 +51,13 @@ export default function Page() {
         <div className="mt-8 grid gap-5 md:grid-cols-3">{steps.map(([title,description],index)=>
           <article key={title} className="kh-card rounded-2xl border p-6"><span className="text-2xl font-black">{index+1}.</span><h3 className="mt-2 text-xl font-bold">{title}</h3><p className="mt-2 opacity-75">{description}</p></article>
         )}</div>
-        <p className="mt-7 text-sm opacity-75">Never include door codes, passwords, private resident information or spare-key locations in an email. Do not make a property-access change without the necessary authority.</p>
+        <p className="mt-7 text-sm opacity-75">Never include door codes, passwords, private resident information or spare-key locations. Do not make a property-access change without the necessary authority.</p>
       </section>
-      <section className="bg-lime-100 py-14"><div className="kh-wrap flex flex-wrap items-center justify-between gap-6">
-        <div><h2 className="text-3xl font-black">Planning the next handover?</h2><p className="mt-3 max-w-xl">Discuss the concept by email or explore scope, pricing and authorization in the FAQ. No bookings are accepted through this page.</p></div>
-        <div className="flex flex-wrap gap-4"><a className="kh-primary rounded-full px-6 py-3 font-bold" href={contactHref}>Email us →</a><Link href="/faq" className="rounded-full border border-slate-400 px-6 py-3 font-semibold">Explore the FAQ →</Link></div>
+      <section id="schedule" className="bg-lime-100 py-14"><div className="kh-wrap max-w-3xl">
+        <h2 className="text-3xl font-black">Schedule a property or turnover booking</h2>
+        <p className="mt-3">Pay the published standard amount in USD by card or US bank account. This starts a scheduled request; it is not a confirmed appointment until coverage and provider acceptance are verified.</p>
+        <PropertyBookingForm />
+        <p className="mt-6"><Link href="/faq" className="font-bold underline">Explore the FAQ →</Link></p>
       </div></section>
     </main><Footer/></div>
   );

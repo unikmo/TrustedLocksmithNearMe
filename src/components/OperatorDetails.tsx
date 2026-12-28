@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SITE } from "@/lib/site";
 
 export function OperatorDetails() {
@@ -5,6 +6,7 @@ export function OperatorDetails() {
     <h2 className="font-medium text-parchment">{SITE.operatorName}</h2>
     <p>Wyoming limited liability company · Filing ID {SITE.operatorFilingId}</p>
     <address className="not-italic">{SITE.registeredAddress}</address>
-    <p className="mt-2"><a href={`mailto:${SITE.contactEmail}`} className="text-brass underline">{SITE.contactEmail}</a> · Company, support and privacy enquiries</p>
+    <p className="mt-2">Independent participating providers perform field locksmith work. TSquare Ventures LLC operates the platform.</p>
+    <p className="mt-2"><Link href="/contact" className="text-brass underline">Contact page</Link> · Company, support and privacy enquiries</p>
   </section>;
 }

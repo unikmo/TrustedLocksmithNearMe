@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Digital Locksmith Concierge | Clear Next Steps",
@@ -25,7 +24,7 @@ export default async function Concierge({searchParams}:{searchParams: Promise<{n
    <div className="mt-10 grid gap-4 md:grid-cols-3">
     {options.map(item=><article key={item.id} className={`rounded-2xl border p-6 ${need===item.id?"border-brass bg-surface-raised":"border-line bg-surface"}`}>
       <h2 className="font-display text-2xl">{item.title}</h2><p className="mt-3 min-h-28 text-sm leading-6 text-parchment-dim">{item.description}</p>
-      <a className="inline-flex min-h-11 items-center rounded-full bg-brass px-4 py-2.5 text-sm font-semibold text-ink" href={`mailto:${SITE.contactEmail}?subject=${encodeURIComponent(item.subject)}&body=${encodeURIComponent("My city/ZIP: \nMy question (no access codes or sensitive documents): \n")}`}>Ask about this option →</a>
+      <Link className="inline-flex min-h-11 items-center rounded-full bg-brass px-4 py-2.5 text-sm font-semibold text-ink" href={`/contact?topic=${encodeURIComponent(item.subject)}`}>Ask about this option →</Link>
     </article>)}
    </div>
    <div className="mt-9 rounded-2xl border border-line bg-surface p-6">

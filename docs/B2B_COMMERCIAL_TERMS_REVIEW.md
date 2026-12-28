@@ -10,7 +10,7 @@ Prepared 2 November 2026. The public site currently supports enquiries by email;
 - No automatic renewal, minimum portfolio commitment or cancellation penalty by default.
 - If the provider does not attend or no work is performed, no service charge; return any service prepayment. Separately approved nonrecoverable hardware costs require evidence.
 - Additional work or costs require written approval before they are incurred.
-- Proposed governing law for the new B2B service agreement: Massachusetts; nonexclusive Massachusetts courts, preserving mandatory applicable law. An Estonian operator serving US properties needs jurisdiction-specific legal review before this clause is adopted.
+- Proposed governing law for the new B2B service agreement: Massachusetts; nonexclusive Massachusetts courts, preserving mandatory applicable law. TSquare Ventures LLC, a Wyoming limited liability company, needs jurisdiction-specific legal review before this clause is adopted.
 
 These are proposed commercial choices, not findings about an existing agreement. The owner must approve them and legal review must resolve the contract-party and jurisdiction questions before paid service activation.
 
@@ -18,7 +18,7 @@ These are proposed commercial choices, not findings about an existing agreement.
 
 ### 1. Parties and scope
 
-The platform operator is PlanetHike OÜ, Estonian registry no. 17233027, Järvevana tee 9, 11314 Tallinn, Estonia. Contact: hello@trustedlocksmithnearme.com. Trusted Locksmith is its business name for the property-service platform.
+The platform operator is TSquare Ventures LLC, a Wyoming limited liability company (filing ID 2026-002072750), 30 N Gould St, Ste R, Sheridan, WY 82801, United States. Enquiries go through the contact page. Trusted Locksmith is its business name for the property-service platform. Independent participating providers perform field locksmith work.
 
 The customer is the property business identified in the accepted quotation. Each quotation must identify the independent provider performing the work and state who contracts for, invoices and receives payment for the field service. Do not accept a paid job while that allocation is unresolved. The platform's coordination role does not replace a provider's responsibility for its work or the operator's responsibility for its own services.
 
@@ -50,7 +50,7 @@ Record the work performed, approved variations, charges and key handover. The cu
 
 ### 8. Responsibilities and claims
 
-The provider is responsible for its accepted field work, relevant eligibility, tools and personnel. The customer is responsible for its authority and instructions. PlanetHike OÜ is responsible for the coordination services it undertakes. This draft introduces no liability cap, indemnity or mandatory arbitration; those provisions need specific owner approval and legal review rather than assumptions.
+The provider is responsible for its accepted field work, relevant eligibility, tools and personnel. The customer is responsible for its authority and instructions. TSquare Ventures LLC is responsible for the coordination services it undertakes. This draft introduces no liability cap, indemnity or mandatory arbitration; those provisions need specific owner approval and legal review rather than assumptions.
 
 ### 9. Governing law — proposed for review
 
