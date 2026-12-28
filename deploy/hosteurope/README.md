@@ -15,13 +15,16 @@ Stop if one of these fails. Do not change other sites or their cron jobs.
 
 ## Build the package
 On GitHub: Actions > "Build HostEurope package" > Run workflow. Download `tlnm-site`
-and unzip it to get `tlnm-site.tar.gz`. Set the two `NEXT_PUBLIC_SUPABASE_*`
-repository variables first, or sign-in will not work.
+and unzip it to get `tlnm-site.tar.gz`. Public intake uses Host Europe SQLite by
+default, or MySQL when `MYSQL_HOST`, `MYSQL_USER` and `MYSQL_DATABASE` are set.
 
 ## First install
 1. Create a private folder outside `public_html`, for example `~/tlnm`.
 2. Upload `tlnm-site.tar.gz`, `deploy.sh`, `watchdog.sh` into it.
 3. Copy `env.example` to `~/tlnm/app.env`, fill it in, then `chmod 600 app.env`.
+   Set `TLNM_SQLITE_PATH` to `~/tlnm/data/tlnm.sqlite`, or fill the optional
+   `MYSQL_*` values to use Host Europe MySQL. Add `STRIPE_SECRET_KEY` and
+   `STRIPE_WEBHOOK_SECRET` before USD card/ACH checkout can start.
 4. `chmod 700 deploy.sh watchdog.sh && ./deploy.sh tlnm-site.tar.gz`
 5. Add the cron job (every minute), with your real paths:
    `* * * * * NODE_BIN=/full/path/to/node /bin/bash /home/USER/tlnm/watchdog.sh`

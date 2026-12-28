@@ -1,5 +1,15 @@
 import { BusinessPage } from "@/components/b2b/BusinessPage";
 import { businessMetadata } from "@/lib/b2b";
-const page = {"title": "A great closing deserves a smooth handover.", "description": "The deal is done. The keys should feel like the easy part. Make the next step memorable for the right reasons.", "answer": "The deal is done. The keys should feel like the easy part. Make the next step memorable for the right reasons.", "sections": [["Before the congratulations.", "Identify the property, cylinders, instructing party and preferred date."], ["The right key. The right new chapter.", "Rekey serviceable cylinders to change key control; assess damaged locks or smart-lock requirements separately."], ["A closing gift with a fresh start.", "Thinking of giving a buyer a rekey? Published rekey price: $75 including travel and the first standard cylinder, $29 for each additional one. Gift vouchers are not available yet. Tell us if you want them."], ["No last-minute surprises.", "Confirm provider acceptance and timing before committing to a closing-day appointment."]]} as const;
+const page = {
+  title: "A great closing deserves a smooth handover.",
+  description: "Plan smart-lock upgrades, rekeys and access changes around listings, move-ins and real estate handovers.",
+  answer: "The deal is done. The keys should feel like the easy part. Plan access ahead of a listing, closing or move-in with the property owner's permission.",
+  sections: [
+    ["Before the congratulations.", "Identify the property, lock types, authorized property owner or instructing party and preferred timing."],
+    ["The right key. The right new chapter.", "Explore rekeying compatible, serviceable cylinders and installing suitable smart locks. Verify door fit, ownership permission and backup access before choosing work."],
+    ["A fresh start for the buyer.", "Discuss a rekey or smart-lock upgrade as part of the handover plan. Gift vouchers are not available yet."],
+    ["No last-minute surprises.", "Confirm written scope, price, verified local provider availability and timing before promising work to a buyer or seller. Online property requests and appointments are not open."],
+  ],
+} as const;
 export const metadata = businessMetadata(page.title, page.description, "/for-real-estate-agents");
 export default function Page() { return <BusinessPage {...page} path="/for-real-estate-agents" />; }

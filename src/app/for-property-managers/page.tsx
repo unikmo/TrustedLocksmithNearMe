@@ -1,6 +1,15 @@
-import Link from "next/link";
 import { BusinessPage } from "@/components/b2b/BusinessPage";
 import { businessMetadata } from "@/lib/b2b";
-const page = {"title": "One less thing for your tenants to call you about.", "description": "A missing key should not become another afternoon of chasing contractors. See a calmer way to handle the next handover.", "answer": "A missing key should not become another afternoon of chasing contractors. See a calmer way to handle the next handover.", "sections": [["Every building. One clearer next step.", "Add buildings and units, then link every request to the right property and site contact."], ["Turn the next turnover into a routine.", "Use the standard service menu to budget for turnover work. Describe grouped jobs in a portfolio enquiry."], ["Less guessing after the job.", "Retain the agreed scope, approved charges and key handover details with the completed request."], ["A lobby sticker, only if you want it.", "A small QR sticker can point residents to lockout guidance. Nothing is posted without your agreement."]]} as const;
+const page = {
+  title: "One less thing for your tenants to call you about.",
+  description: "Plan tenant changes, scheduled rekeys and smart-lock access updates with clearer authorization and handovers.",
+  answer: "Tenant changes and access updates do not have to become another afternoon of chasing keys. Plan the scope, authorization and timing before arranging local work.",
+  sections: [
+    ["Every building. One clearer next step.", "List the buildings, affected units and authorized site contact. Identify the doors, lock types and general work needed."],
+    ["Turn the next turnover into a routine.", "Plan compatible rekeys, lock changes and smart-lock work around possession and move-in dates. Obtain the necessary approvals before any changes."],
+    ["Less guessing after the job.", "Confirm scope, written pricing, qualified local provider availability and timing before authorizing work. Agree how keys and access will be handed over."],
+    ["Start with planning.", "Online property requests and appointments are not open. Explore property services for general email contact; never share private resident details or access codes."],
+  ],
+} as const;
 export const metadata = businessMetadata(page.title, page.description, "/for-property-managers");
-export default function Page() { return <BusinessPage {...page} path="/for-property-managers"><Link href="/property-portal" className="text-brass underline">Managing buildings in New York City? See the property portal →</Link></BusinessPage>; }
+export default function Page() { return <BusinessPage {...page} path="/for-property-managers" />; }

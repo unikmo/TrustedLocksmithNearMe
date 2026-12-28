@@ -4,7 +4,6 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { PAGE_VISUALS } from "@/lib/visuals";
 import { submitContact } from "./actions";
-import { SITE } from "@/lib/site";
 import { OperatorDetails } from "@/components/OperatorDetails";
 import { EmailContactForm } from "@/components/EmailContactForm";
 
@@ -24,8 +23,6 @@ export default async function ContactPage({
   const { error, sent, topic } = await searchParams;
   const topics = ["Portfolio enquiry", "Turnover rekey", "Specialist assessment", "Business account support", "Billing", "Provider", "Trust & safety", "Privacy request", "Legal question"];
   const defaultTopic = topics.includes(topic ?? "") ? topic! : "Portfolio enquiry";
-  const emailHref = `mailto:${SITE.contactEmail}?subject=${encodeURIComponent(`Trusted Locksmith — ${defaultTopic}`)}`;
-
   return (
     <div className="kh-theme flex min-h-screen flex-col">
       <a href="#main" className="sr-only focus:not-sr-only focus:bg-brass focus:p-4 focus:text-ink">Skip to content</a>
@@ -62,8 +59,7 @@ export default async function ContactPage({
             <div className="rounded-3xl border border-line bg-surface p-6 sm:p-8 lg:sticky lg:top-28">
               <h2 className="font-display text-2xl">Contact our team</h2>
               <p className="mt-3 text-sm leading-6 text-parchment-dim">Tell us the city, general job scope and a preferred date if relevant. Please keep access codes and private resident details out of your message.</p>
-              <a href={emailHref} className="mt-5 inline-flex min-h-11 items-center rounded-full bg-brass px-5 py-3 font-semibold text-ink">Email {SITE.contactEmail}</a>
-              <p className="mt-3 text-xs leading-5 text-parchment-dim">Opens your email app. Review and send the message there.</p>
+              <p className="mt-3 text-xs leading-5 text-parchment-dim">Use the form on this page. Do not send door codes, passwords or spare-key locations.</p>
               <OperatorDetails />
               {BUSINESS_REQUESTS_AVAILABLE ? <>
               {sent && <div className="mb-6 rounded-xl border border-verdigris/30 bg-verdigris/10 px-4 py-3 text-sm text-verdigris">Enquiry received. Your visit still needs confirmation.</div>}
@@ -87,7 +83,7 @@ export default async function ContactPage({
                 <button type="submit" className="inline-flex min-h-11 items-center justify-center rounded-full bg-brass px-6 py-2.5 text-sm font-semibold text-ink">Send business enquiry</button>
               </fieldset></form>
               </> : <>
-              <p role="status" className="mt-5 text-sm leading-6 text-parchment-dim">Business onboarding and portfolio requests are temporarily unavailable. For any other question, send us a message below or use the email link above.</p>
+              <p role="status" className="mt-5 text-sm leading-6 text-parchment-dim">Use the form below for company, support and privacy enquiries. Scheduled property bookings can be started from property services.</p>
               <EmailContactForm />
               </>}
             </div>

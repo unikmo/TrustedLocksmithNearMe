@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Cookie Preferences",
   description: "What cookies Trusted Locksmith uses and how to control them.",
   alternates: { canonical: "/cookies" },
-  robots: { index: false },
+  robots: { index: true, follow: true },
 };
 
 export default function CookiesPage() {

@@ -2,6 +2,14 @@
 RewriteEngine On
 # Leave certificate renewal files to Apache.
 RewriteRule ^\.well-known/ - [L]
+# Canonical HTTPS on the sole production domain.
 RewriteCond %{HTTPS} !=on
-RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+RewriteRule ^ https://trustedlocksmithnearme.com%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTP_HOST} ^www\.trustedlocksmithnearme\.com$ [NC]
+RewriteRule ^ https://trustedlocksmithnearme.com%{REQUEST_URI} [R=301,L]
+# Keep private app surfaces out of search indexes.
+<IfModule mod_headers.c>
+  SetEnvIf Request_URI "^/(admin|provider|property-portal|property-manager|sign-in|login|signup|api|checkout)(/|$)" TLNM_NOINDEX
+  Header always set X-Robots-Tag "noindex, nofollow, noarchive" env=TLNM_NOINDEX
+</IfModule>
 RewriteRule ^(.*)$ http://127.0.0.1:3201/$1 [P,L]

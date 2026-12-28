@@ -1,0 +1,8 @@
+import type { Metadata } from "next";
+import { NOINDEX_META } from "@/lib/robots-policy";
+
+export const metadata: Metadata = { robots: NOINDEX_META };
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return children;
+}

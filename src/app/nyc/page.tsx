@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { EmailContactForm } from "@/components/EmailContactForm";
 
 export const metadata: Metadata = {
-  title: "Keys Happen NYC: Smart Locks and Rekeys in Brooklyn",
-  description: "Thinking about a smart lock in Brooklyn? See what to check and the published labor price, and tell us you're interested. Appointments are not open yet.",
+  title: "Keys Happen NYC: Smart Locks and Rekeys",
+  description: "Thinking about a smart lock in New York City? Explore door compatibility, rekeys and backup planning.",
   alternates: { canonical: "/nyc" },
-  openGraph: { type: "website", url: "/nyc", title: "Keys Happen NYC: Smart Locks and Rekeys in Brooklyn", description: "No emergency needed. Smart locks and rekeys, starting in Brooklyn.", images: ["/opengraph-image"] },
-  twitter: { card: "summary_large_image", title: "Keys Happen NYC: Smart Locks and Rekeys in Brooklyn", description: "No emergency needed. Smart locks and rekeys, starting in Brooklyn.", images: ["/opengraph-image"] },
+  openGraph: { type: "website", url: "/nyc", title: "Keys Happen NYC: Smart Locks and Rekeys", description: "Explore smart locks and rekey planning in New York City.", images: ["/opengraph-image"] },
+  twitter: { card: "summary_large_image", title: "Keys Happen NYC: Smart Locks and Rekeys", description: "Explore smart locks and rekey planning in New York City.", images: ["/opengraph-image"] },
 };
 
 const MOMENTS = [
@@ -30,12 +31,16 @@ export default function Page() {
     <div className="kh-theme min-h-screen">
       <Nav />
       <main>
-        <section className="kh-wrap py-14 lg:py-20">
-          <div className="kh-kicker">Keys Happen NYC · Brooklyn hub</div>
-          <h1 className="kh-heading mt-4">Your next key<br />might be a code.</h1>
-          <p className="mt-6 max-w-xl text-xl leading-relaxed">No emergency needed. Just one less key to lose, copy or chase.</p>
-          <a href="#interest" className="kh-primary mt-8 rounded-full px-7 py-4 font-bold">Tell us you're interested →</a>
-          <p className="mt-4 text-sm opacity-70">New York City, starting from Brooklyn. Appointments are not open yet.</p>
+        <section className="kh-wrap grid items-center gap-8 py-14 lg:grid-cols-[.9fr_1.1fr] lg:py-20">
+          <div className="min-w-0">
+            <div className="kh-kicker">Keys Happen NYC</div>
+            <h1 className="kh-heading mt-4">Your next key<br />might be a code.</h1>
+            <p className="mt-6 max-w-xl text-xl leading-relaxed">No emergency needed. Just one less key to lose, copy or chase.</p>
+            <a href="#interest" className="kh-primary mt-8 rounded-full px-7 py-4 font-bold">Tell us you're interested →</a>
+          </div>
+          <div className="overflow-hidden rounded-3xl">
+            <img src="/keys-happen/nyc-brownstone-moment.webp" width={1440} height={810} alt="A woman shares a questioning glance with her French bulldog on a brownstone doorstep" className="block h-auto w-full" fetchPriority="high" decoding="async" />
+          </div>
         </section>
 
         <section className="bg-white/75 py-14">
@@ -79,11 +84,13 @@ export default function Page() {
           </div>
         </section>
 
+        <section className="kh-wrap pb-14"><div className="kh-card rounded-3xl border p-8"><h2 className="text-2xl font-bold">Keys Happen Live — Brooklyn</h2><p className="mt-3">We are planning a community event with key stories, smart-lock demonstrations and practical ways to make life a little easier.</p><Link href="/keys-happen-live" className="mt-5 inline-flex font-bold underline">Explore the event concept →</Link></div></section>
+
         <section id="interest" className="bg-lime-100 py-14">
           <div className="kh-wrap max-w-2xl">
             <h2 className="text-4xl font-black">Want one? Tell us about your door.</h2>
             <p className="mt-4">Send your ZIP code and the lock you have or want. This is not a booking. Never send door codes, passwords or spare-key locations.</p>
-            <EmailContactForm defaultTopic="Smart lock (Brooklyn)" />
+            <EmailContactForm defaultTopic="Smart lock (NYC)" />
           </div>
         </section>
       </main>

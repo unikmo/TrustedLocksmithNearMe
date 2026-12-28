@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/property-portal" },
   openGraph: { type: "website", url: "/property-portal", title: "Every door. One place to ask.", description: "A property key and lock portal for New York City managers. Not open yet.", images: ["/opengraph-image"] },
   twitter: { card: "summary_large_image", title: "Every door. One place to ask.", description: "A property key and lock portal for New York City managers. Not open yet.", images: ["/opengraph-image"] },
+  robots: { index: false, follow: false },
 };
 
 const FEATURES = [

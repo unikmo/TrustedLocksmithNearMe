@@ -5,7 +5,7 @@ umask 077
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 PACKAGE="$(realpath "$1")"
 RELEASE="$ROOT/releases/$(date +%Y%m%d-%H%M%S)"
-mkdir -p "$RELEASE" "$ROOT/run"
+mkdir -p "$RELEASE" "$ROOT/run" "$ROOT/data"
 tar -xzf "$PACKAGE" -C "$RELEASE"
 test -f "$RELEASE/server.mjs" && test -d "$RELEASE/.next"
 ln -sfn "$RELEASE" "$ROOT/current"
