@@ -6,7 +6,9 @@
     "dev": "node scripts/dev.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check:editorial": "node scripts/check-editorial-consistency.mjs",
+    "check:mailer": "node scripts/mailer-dry-run.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.5.2",

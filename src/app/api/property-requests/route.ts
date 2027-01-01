@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { attachCheckoutSession, insertPropertyServiceRequest } from "@/lib/hosteurope-db";
 import { intField, isEmail, isSameOrigin, textField } from "@/lib/public-intake";
 import { PROPERTY_SERVICES, createUsdCheckoutSession, hasStripeCheckoutConfig, propertyAmountCents, type PropertyServiceId } from "@/lib/stripe-checkout";
+import { notifyAdmin } from "@/lib/mailer";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -29,6 +30,13 @@ export async function POST(req: NextRequest) {
   const amountCents = propertyAmountCents(serviceType, cylinders);
   const record = await insertPropertyServiceRequest({
     name, email, company, serviceArea, serviceType, units, cylinders, scheduledFor, notes, amountCents,
+  });
+  notifyAdmin({
+    eventType: "Lead",
+    userName: name,
+    userEmail: email,
+    details: `Company: ${company}\nArea: ${serviceArea}\nService: ${serviceType}\nUnits: ${units}\nCylinders: ${cylinders}\nDate: ${scheduledFor}\nNotes: ${notes}\nRecord: ${record.id}`,
+    actionTaken: "Property service request stored.",
   });
 
   if (!hasStripeCheckoutConfig()) {

@@ -13,7 +13,7 @@ export const B2B_AREAS = [
 export const B2B_SERVICES = {
   "turnover-rekeying": {
     title: "New tenant. Fresh keys. Fewer surprises.", description: "Plan rental-property rekeys between tenancies with clear cylinder pricing, property details and an authorized site contact.",
-    answer: "The next tenant deserves a clean start. A rekey can change key access without automatically replacing a sound lock. Check the fit and scope before booking anything.",
+    answer: "A rekey can change key access without replacing a sound lock. Check fit and scope first.",
     sections: [
       ["A smoother handover starts before move-in", "Record the property address, unit, handover date, number of cylinders, existing hardware and authorized contact. Tell us if locks must be keyed alike or are part of an existing restricted or master-key system."],
       ["One clear price beats a surprise bill", "The published standard rekey price is $75 per visit, including travel/service call and the first standard cylinder. Additional standard cylinders are $29 each. Specialty hardware and work outside this scope require a separate quotation and approval."],
@@ -23,7 +23,7 @@ export const B2B_SERVICES = {
   },
   "portfolio-locksmith-services": {
     title: "A whole portfolio. Fewer key headaches.", description: "Organize locksmith requests across rental buildings and managed units through a business workspace and property-level request history.",
-    answer: "One building has enough moving parts. A whole portfolio should not mean a hundred disconnected locksmith conversations. Explore a clearer way to plan the work—pilot availability still needs confirmation.",
+    answer: "Plan locksmith work across buildings without a separate conversation for every door.",
     sections: [["See the building, not just the ticket", "Create a management organization, add property addresses and unit counts, and keep requests linked to the relevant building and unit."], ["Make the next request easier", "Choose turnover rekey, lock change, resident lockout or compatible smart-lock installation. Include a site contact, lawful access arrangements and the scope in your notes. Do not put door codes or other secrets in a public enquiry."], ["Know what is—and isn't—agreed", "Portfolio rates, billing arrangements, response windows and coverage must be agreed separately. An account does not automatically include a response-time guarantee, consolidated invoicing or a maintenance contract."]],
     faq: [["Is this a full property-management system?", "No. The workspace focuses on properties and locksmith service requests. It does not manage rent, leases or general building maintenance."], ["Do you directly employ the locksmith?", "No. Field work is performed by participating independent providers. Acceptance and address-specific availability must be confirmed."]],
   },

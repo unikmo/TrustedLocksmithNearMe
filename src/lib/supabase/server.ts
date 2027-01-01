@@ -1,5 +1,6 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { destroySession, getVerifiedUser } from "@/lib/account-auth";
 
 type CookieToSet = { name: string; value: string; options: CookieOptions };
 
@@ -8,7 +9,7 @@ export function hasSupabaseConfig() {
 }
 
 function unavailableQuery() {
-  const result = Promise.resolve({ data: null, error: { message: "Supabase is not configured." } });
+  const result = Promise.resolve({ data: null, error: { message: "Workspace records are stored on this host." } });
   const query: Record<string, unknown> = {
     select: () => query,
     insert: () => query,
@@ -23,25 +24,41 @@ function unavailableQuery() {
   return query;
 }
 
-function unconfiguredClient() {
+async function localAuth() {
+  const user = await getVerifiedUser();
   return {
-    auth: {
-      getUser: async () => ({ data: { user: null }, error: null }),
-      signInWithPassword: async () => ({ data: { user: null, session: null }, error: { message: "Sign-in is unavailable until workspace authentication is configured." } }),
-      signUp: async () => ({ data: { user: null, session: null }, error: { message: "Sign-up is unavailable until workspace authentication is configured." } }),
-      signOut: async () => ({ error: null }),
+    getUser: async () => ({
+      data: {
+        user: user
+          ? { id: user.id, email: user.email, user_metadata: { full_name: user.name } }
+          : null,
+      },
+      error: null,
+    }),
+    signInWithPassword: async () => ({ data: { user: null, session: null }, error: { message: "Use the sign-in form." } }),
+    signUp: async () => ({ data: { user: null, session: null }, error: { message: "Use the registration form." } }),
+    signOut: async () => {
+      await destroySession();
+      return { error: null };
     },
+    exchangeCodeForSession: async () => ({ error: { message: "Use the email verification link." } }),
+  };
+}
+
+function unconfiguredClient(auth: Awaited<ReturnType<typeof localAuth>>) {
+  return {
+    auth,
     from: () => unavailableQuery(),
-    rpc: async () => ({ data: null, error: { message: "Supabase is not configured." } }),
+    rpc: async () => ({ data: null, error: { message: "Workspace records are stored on this host." } }),
   };
 }
 
 export async function createClient() {
   const cookieStore = await cookies();
-  if (!hasSupabaseConfig()) return unconfiguredClient() as never;
+  const auth = await localAuth();
+  if (!hasSupabaseConfig()) return unconfiguredClient(auth) as never;
 
-
-  return createServerClient(
+  const client = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
@@ -62,4 +79,10 @@ export async function createClient() {
       },
     }
   );
+  return new Proxy(client, {
+    get(target, prop, receiver) {
+      if (prop === "auth") return auth;
+      return Reflect.get(target, prop, receiver);
+    },
+  });
 }

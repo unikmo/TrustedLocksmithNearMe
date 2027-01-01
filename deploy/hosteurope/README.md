@@ -25,6 +25,13 @@ default, or MySQL when `MYSQL_HOST`, `MYSQL_USER` and `MYSQL_DATABASE` are set.
    Set `TLNM_SQLITE_PATH` to `~/tlnm/data/tlnm.sqlite`, or fill the optional
    `MYSQL_*` values to use Host Europe MySQL. Add `STRIPE_SECRET_KEY` and
    `STRIPE_WEBHOOK_SECRET` before USD card/ACH checkout can start.
+   Mail defaults to SMTP: `MAIL_TRANSPORT=smtp`, `SMTP_HOST` (or
+   `CONTACT_SMTP_HOST`), `SMTP_PORT=465`, `SMTP_USER` (or `CONTACT_SMTP_USER`),
+   `SMTP_PASSWORD` (or `CONTACT_SMTP_PASSWORD`), and `MAIL_FROM`.
+   Optional: `MAIL_TRANSPORT=resend` with `RESEND_API_KEY`, or
+   `MAIL_TRANSPORT=mailgun` with `MAILGUN_API_KEY` and `MAILGUN_DOMAIN`.
+   Set `ADMIN_NOTIFY_EMAIL` for registration, lead, report and checkout alerts.
+   `CONTACT_TO_EMAIL` remains accepted. `MAIL_DRY_RUN=1` logs mail instead of sending.
 4. `chmod 700 deploy.sh watchdog.sh && ./deploy.sh tlnm-site.tar.gz`
 5. Add the cron job (every minute), with your real paths:
    `* * * * * NODE_BIN=/full/path/to/node /bin/bash /home/USER/tlnm/watchdog.sh`

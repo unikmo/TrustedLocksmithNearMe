@@ -34,7 +34,7 @@ export default async function ContactPage({
               <div className="eyebrow">Contact Trusted Locksmith</div>
               <h1 className="mt-3 font-display text-4xl font-medium text-parchment sm:text-5xl">Something on your mind? Start here.</h1>
               <p className="mt-5 max-w-xl leading-7 text-parchment-dim">
-                A building full of doors? A keys question you can't quite shake? We'd rather help you find the right next step than sell you the wrong one.
+                Ask about property work, provider questions or a keys problem.
               </p>
               <a href="/services" className="mt-7 inline-flex min-h-11 items-center rounded-full bg-brass px-5 py-2.5 text-sm font-semibold text-ink">Explore what might fit →</a>
 
