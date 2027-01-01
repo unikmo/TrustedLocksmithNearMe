@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { attachCheckoutSession, insertLiveInquiry } from "@/lib/hosteurope-db";
 import { isEmail, isSameOrigin, textField } from "@/lib/public-intake";
 import { LIVE_SPONSOR_PACKAGES, createUsdCheckoutSession, hasStripeCheckoutConfig, type LiveSponsorPackageId } from "@/lib/stripe-checkout";
+import { notifyAdmin } from "@/lib/mailer";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -27,6 +28,13 @@ export async function POST(req: NextRequest) {
     const record = await insertLiveInquiry({
       kind, name, email, organization, packageId: null, notes, amountCents: 0,
     });
+    notifyAdmin({
+      eventType: "LiveRsvp",
+      userName: name,
+      userEmail: email,
+      details: `Organization: ${organization}\nNotes: ${notes}\nRecord: ${record.id}`,
+      actionTaken: "Keys Happen Live RSVP stored.",
+    });
     return NextResponse.json({ ok: true, id: record.id });
   }
 
@@ -37,6 +45,13 @@ export async function POST(req: NextRequest) {
   const pack = LIVE_SPONSOR_PACKAGES[packageId];
   const record = await insertLiveInquiry({
     kind, name, email, organization, packageId, notes, amountCents: pack.amountCents,
+  });
+  notifyAdmin({
+    eventType: "LiveSponsor",
+    userName: name,
+    userEmail: email,
+    details: `Organization: ${organization}\nPackage: ${packageId}\nNotes: ${notes}\nRecord: ${record.id}`,
+    actionTaken: "Sponsorship inquiry stored.",
   });
 
   if (!hasStripeCheckoutConfig()) {

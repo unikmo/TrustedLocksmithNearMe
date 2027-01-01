@@ -47,7 +47,7 @@ export async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
   let response = NextResponse.next();
   try {
-    if (["/property-manager", "/provider", "/admin", "/login", "/signup", "/auth"].some(prefix => path === prefix || path.startsWith(prefix + "/"))) {
+    if (["/property-manager", "/provider", "/providers/claim", "/admin", "/login", "/signup", "/auth", "/verify"].some(prefix => path === prefix || path.startsWith(prefix + "/"))) {
       response = await updateSession(request);
     }
   } catch {

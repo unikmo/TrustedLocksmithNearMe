@@ -16,6 +16,8 @@ const privateSources = [
   "/providers/claim",
   "/providers/register",
   "/auth/:path*",
+  "/verify",
+  "/verify/:path*",
   "/api/:path*",
   "/checkout",
   "/checkout/:path*",

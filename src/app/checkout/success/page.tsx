@@ -15,7 +15,7 @@ export default function Page() {
       <Nav />
       <main className="kh-wrap py-16">
         <h1 className="kh-heading">Payment submitted</h1>
-        <p className="mt-4 max-w-2xl text-lg">If Stripe confirmed the USD card or US bank payment, the scheduled request or sponsorship is recorded. Field locksmith work is performed by independent participating providers after coverage is confirmed.</p>
+        <p className="mt-4 max-w-2xl text-lg">If Stripe confirmed the USD payment, the request is recorded. Coverage still needs confirmation.</p>
         <Link href="/" className="kh-primary mt-8 inline-flex rounded-full px-6 py-3 font-bold">Back to TLNM →</Link>
       </main>
       <Footer />

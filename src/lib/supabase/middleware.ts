@@ -1,44 +1,18 @@
-import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-
-type CookieToSet = { name: string; value: string; options: CookieOptions };
+import { SESSION_COOKIE } from "@/lib/session-cookie";
 
 export async function updateSession(request: NextRequest) {
-  let supabaseResponse = NextResponse.next({ request });
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) return supabaseResponse;
-
-  const supabase = createServerClient(
-    url,
-    key,
-    {
-      cookies: {
-        getAll() {
-          return request.cookies.getAll();
-        },
-        setAll(cookiesToSet: CookieToSet[]) {
-          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
-          supabaseResponse = NextResponse.next({ request });
-          cookiesToSet.forEach(({ name, value, options }) =>
-            supabaseResponse.cookies.set(name, value, options)
-          );
-        },
-      },
-    }
+  const response = NextResponse.next({ request });
+  const signedIn = Boolean(request.cookies.get(SESSION_COOKIE)?.value);
+  const path = request.nextUrl.pathname;
+  const isProtected = ["/app", "/property-manager", "/provider", "/admin", "/providers/claim"].some(
+    (prefix) => path === prefix || path.startsWith(prefix + "/"),
   );
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  const isProtected = request.nextUrl.pathname.startsWith("/app");
-  if (isProtected && !user) {
+  if (isProtected && !signedIn) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
-    url.searchParams.set("next", request.nextUrl.pathname);
+    url.searchParams.set("next", path);
     return NextResponse.redirect(url);
   }
-
-  return supabaseResponse;
+  return response;
 }

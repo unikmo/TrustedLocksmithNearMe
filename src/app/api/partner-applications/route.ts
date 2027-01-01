@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { insertPartnerApplication } from "@/lib/hosteurope-db";
 import { isEmail, isSameOrigin, textField } from "@/lib/public-intake";
+import { notifyAdmin } from "@/lib/mailer";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -23,5 +24,12 @@ export async function POST(req: NextRequest) {
   }
 
   const record = await insertPartnerApplication({ name, email, businessName, serviceArea, licenseInfo, notes });
+  notifyAdmin({
+    eventType: "PartnerApplication",
+    userName: name,
+    userEmail: email,
+    details: `Business: ${businessName}\nArea: ${serviceArea}\nLicense: ${licenseInfo}\nNotes: ${notes}\nRecord: ${record.id}`,
+    actionTaken: "Partner application stored.",
+  });
   return NextResponse.json({ ok: true, id: record.id });
 }

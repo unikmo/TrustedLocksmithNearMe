@@ -3,7 +3,7 @@ import { businessMetadata } from "@/lib/b2b";
 const page = {
   title: "A great closing deserves a smooth handover.",
   description: "Plan smart-lock upgrades, rekeys and access changes around listings, move-ins and real estate handovers.",
-  answer: "The deal is done. The keys should feel like the easy part. Plan access ahead of a listing, closing or move-in with the property owner's permission.",
+  answer: "Plan access before listing, closing or move-in, with the owner's permission.",
   sections: [
     ["Before the congratulations.", "Identify the property, lock types, authorized property owner or instructing party and preferred timing."],
     ["The right key. The right new chapter.", "Explore rekeying compatible, serviceable cylinders and installing suitable smart locks. Verify door fit, ownership permission and backup access before choosing work."],

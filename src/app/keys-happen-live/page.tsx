@@ -26,7 +26,7 @@ export default function Page() {
       <section className="bg-lime-100 py-16 sm:py-24"><div className="kh-wrap grid items-center gap-8 lg:grid-cols-[.9fr_1.1fr]"><div>
         <div className="kh-kicker">Keys Happen Live — Brooklyn</div>
         <h1 className="kh-heading mt-4 max-w-4xl">Come for the fun.<br/>Leave with smarter keys.</h1>
-        <p className="mt-6 max-w-2xl text-xl leading-relaxed">We are planning a free community event in Brooklyn where everyday key mishaps become comedy, friendly challenges and smart-lock discoveries.</p>
+        <p className="mt-6 max-w-2xl text-xl leading-relaxed">A free community event with key stories, challenges and smart-lock demos.</p>
         <p className="mt-6 font-semibold">Event in development. Details will be announced once confirmed.</p>
         </div><figure className="overflow-hidden rounded-3xl"><img src="/keys-happen/empty-pockets.webp" width={1200} height={800} alt="A man checks his empty pockets outside his home while his dog watches through the door" className="block h-auto w-full" fetchPriority="high" decoding="async"/><figcaption className="bg-white/80 px-4 py-3 text-xs opacity-75">A Keys Happen campaign moment.</figcaption></figure>
       </div></section>

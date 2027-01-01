@@ -19,7 +19,7 @@ export default async function Concierge({searchParams}:{searchParams: Promise<{n
  return <div className="kh-theme flex min-h-screen flex-col"><Nav/><main className="flex-1">
   <section className="mx-auto max-w-[1000px] px-6 py-14 sm:px-8">
    <div className="eyebrow">Free guidance · No pressure</div>
-   <h1 className="mt-4 max-w-3xl font-display text-5xl tracking-tight sm:text-6xl">Locked out? Start with the move you might have missed.</h1>
+   <h1 className="mt-4 max-w-3xl font-display text-5xl tracking-tight sm:text-6xl">Locked out? Check this first.</h1>
    <p className="mt-5 max-w-2xl text-lg leading-8 text-parchment-dim">Before paying for help, check your options. The right next move might be simpler than you think.</p>
    <div className="mt-10 grid gap-4 md:grid-cols-3">
     {options.map(item=><article key={item.id} className={`rounded-2xl border p-6 ${need===item.id?"border-brass bg-surface-raised":"border-line bg-surface"}`}>
